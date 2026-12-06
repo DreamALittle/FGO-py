@@ -172,6 +172,8 @@ class XDetectBase(metaclass=logMeta(logger)):
         return(lambda img,cls:min((numpy.min(cv2.matchTemplate(img,i[0],cv2.TM_SQDIFF_NORMED,mask=i[1])),no)for no,(_,portrait,_)in servantImg.items()if servantData[no][0]==cls[0]for i in portrait)[1]if cls else 0)(self._crop((120+318*pos,421,207+318*pos,490)),self.getFieldServantClassRank(pos))
     def getFieldServantClassRank(self,pos):
         rect=self._fieldClassRect(pos)
+        grandCaster=classImg[0].index([3,3]) if [3,3] in classImg[0] else None
+        if grandCaster is not None and self._select(CLASS[125],rect,.35)==grandCaster:return classImg[0][grandCaster]
         candidates=((CLASS[125],rect,.25),(CLASS[100],rect,.25))
         if rect[0]>25:
             candidates+=((CLASS[125],(rect[0]-25,600,rect[2]+25,720),.3),(CLASS[100],(rect[0]-25,600,rect[2]+25,720),.3))
