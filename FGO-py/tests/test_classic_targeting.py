@@ -1,11 +1,29 @@
+import logging
 import os
 import sys
+import types
 import unittest
+from unittest.mock import Mock, call, patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from fgoTeamupParser import IniParser
-from fgoTeamupTarget import master_skill2_target_key,read_teamup_target,select_attack_target
+from fgoTeamupTarget import master_skill2_enemy_target_key,master_skill2_target_key,read_teamup_target,select_attack_target
+
+
+def load_kernel_without_file_logging():
+    logging_module=types.ModuleType('fgoLogging')
+    logging_module.getLogger=logging.getLogger
+    logging_module.logit=lambda logger,*args,**kwargs:lambda func:func
+    logging_module.logMeta=lambda logger:type
+    working_directory=os.getcwd()
+    os.chdir(os.path.dirname(os.path.dirname(__file__)))
+    try:
+        with patch.dict(sys.modules,{'fgoLogging':logging_module}):
+            import fgoKernel
+    finally:
+        os.chdir(working_directory)
+    return fgoKernel
 
 
 class ClassicTargetingTests(unittest.TestCase):
@@ -14,6 +32,10 @@ class ClassicTargetingTests(unittest.TestCase):
             [master_skill2_target_key(target) for target in range(4)],
             [None, 'g', 'h', 'i'],
         )
+
+    def test_master_skill_two_enemy_target_is_routed_independently(self):
+        self.assertEqual(master_skill2_enemy_target_key(1,1),'g')
+        self.assertIsNone(master_skill2_enemy_target_key(0,1))
 
     def test_attack_target_uses_configured_living_enemy(self):
         for configured,expected in ((1,0),(2,1),(3,2)):
@@ -44,6 +66,36 @@ class ClassicTargetingTests(unittest.TestCase):
         teamup['Legacy'] = {}
         self.assertEqual(read_teamup_target(teamup['Legacy'],'masterSkill2EnemyTarget'),0)
         self.assertEqual(read_teamup_target(teamup['Legacy'],'attackTarget'),0)
+
+    def test_master_skill_two_target_and_skill_three_swap_use_configured_slots(self):
+        kernel=load_kernel_without_file_logging()
+
+        class FakeDetect:
+            cache=None
+            def __init__(self,*args):pass
+            def getSkillTargetCount(self):return 0
+            def isTurnBegin(self):return True
+            def isServantFriend(self,pos):return False
+            def setupServantDead(self,friend):pass
+
+        FakeDetect.cache=FakeDetect()
+        device=Mock()
+        master_skill=[[0,0,0,1],[1,1,0,1],[1,1,3,4,2]]
+        with patch.object(kernel,'Detect',FakeDetect), \
+             patch.object(kernel.fgoDevice,'device',device), \
+             patch.object(kernel.ClassicTurn,'masterSkill',master_skill), \
+             patch.object(kernel.ClassicTurn,'masterSkill2EnemyTarget',1):
+            turn=kernel.ClassicTurn()
+            turn.castMasterSkill(1)
+            turn.castMasterSkill(2)
+
+        self.assertEqual(device.perform.call_args_list,[
+            call('QE',(300,300)),
+            call('g',(300,)),
+            call('QR',(300,300)),
+            call(('U','I','Z'),(300,300,2600)),
+            call('\x08',(2300,)),
+        ])
 
 
 if __name__ == '__main__':

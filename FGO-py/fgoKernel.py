@@ -31,7 +31,7 @@ from fgoLogging import getLogger,logit
 from fgoMetadata import servantData,missionMat,missionTag,missionQuest
 from fgoReishift import reishift
 from fgoSchedule import ScriptStop,schedule
-from fgoTeamupTarget import master_skill2_target_key,select_attack_target
+from fgoTeamupTarget import master_skill2_enemy_target_key,select_attack_target
 logger=getLogger('Kernel')
 
 friendImg=ImageListener('fgoImage/friend/')
@@ -275,9 +275,11 @@ class ClassicTurn:
                 while not Detect().isTurnBegin():pass
                 self.friend=[Detect(.5).isServantFriend(0),Detect.cache.isServantFriend(1),Detect.cache.isServantFriend(2)]
                 Detect.cache.setupServantDead(self.friend)
-            elif t:=Detect(.5).getSkillTargetCount():
-                if skill==1 and(target:=master_skill2_target_key(ClassicTurn.masterSkill2EnemyTarget)):fgoDevice.device.perform(target,(300,))
-                else:fgoDevice.device.perform(['3333','2244','3234'][t-1][self.masterSkill[skill][2]],(300,))
+            elif skill==1 and ClassicTurn.masterSkill2EnemyTarget:
+                # The enemy selector can resolve before screenshot-based target detection completes.
+                if target:=master_skill2_enemy_target_key(skill,ClassicTurn.masterSkill2EnemyTarget):fgoDevice.device.perform(target,(300,))
+                else:logger.warning('Invalid Master skill 2 enemy target')
+            elif t:=Detect(.5).getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.masterSkill[skill][2]],(300,))
 class Turn:
     def __init__(self):
         self.stage=0
