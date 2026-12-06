@@ -3640,6 +3640,46 @@
        </item>
       </layout>
      </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="LBL_MASTER_SKILL2_TARGET">
+       <property name="text">
+        <string>御主二技能敌方目标</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QComboBox" name="CBB_MASTER_SKILL2_TARGET">
+       <property name="minimumSize">
+        <size>
+         <width>120</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="statusTip">
+        <string>御主二技能的敌方目标,1/2/3对应g/h/i,自动保留旧目标配置</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="LBL_ATTACK_TARGET">
+       <property name="text">
+        <string>攻击目标</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QComboBox" name="CBB_ATTACK_TARGET">
+       <property name="minimumSize">
+        <size>
+         <width>120</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="statusTip">
+        <string>攻击目标,1/2/3对应g/h/i,目标不可用时自动选择当前HP最高的敌人</string>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
    <item>

@@ -31,6 +31,7 @@ from fgoLogging import getLogger,logit
 from fgoMetadata import servantData,missionMat,missionTag,missionQuest
 from fgoReishift import reishift
 from fgoSchedule import ScriptStop,schedule
+from fgoTeamupTarget import master_skill2_target_key,select_attack_target
 logger=getLogger('Kernel')
 
 friendImg=ImageListener('fgoImage/friend/')
@@ -193,6 +194,8 @@ class ClassicTurn:
     skillInfo=[[[0,0,0,7],[0,0,0,7],[0,0,0,7]],[[0,0,0,7],[0,0,0,7],[0,0,0,7]],[[0,0,0,7],[0,0,0,7],[0,0,0,7]],[[0,0,0,7],[0,0,0,7],[0,0,0,7]],[[0,0,0,7],[0,0,0,7],[0,0,0,7]],[[0,0,0,7],[0,0,0,7],[0,0,0,7]]]
     houguInfo=[[1,7],[1,7],[1,7],[1,7],[1,7],[1,7]]
     masterSkill=[[0,0,0,7],[0,0,0,7],[0,0,0,0,7]]
+    masterSkill2EnemyTarget=0
+    attackTarget=0
     def __init__(self):
         ClassicTurn.friendInfo=[[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],[-1,-1]]
         self.stage=0
@@ -216,6 +219,10 @@ class ClassicTurn:
         self.dispatchSkill()
         fgoDevice.device.perform(' ',(2100,))
         fgoDevice.device.perform(self.selectCard(),(300,300,2300,1300,6000))
+    def selectEnemyTarget(self):
+        enemyHp=[Detect.cache.getEnemyHp(i)for i in range(6)]
+        target=select_attack_target(ClassicTurn.attackTarget,enemyHp)
+        if target is not None:fgoDevice.device.perform('\x67\x68\x69\x64\x65\x66'[target],(500,))
     def dispatchSkill(self):
         self.countDown=[[[max(0,j-1)for j in i]for i in self.countDown[0]],[max(0,i-1)for i in self.countDown[1]]]
         while(s:=[(self.getSkillInfo(i,j,3),0,(i,j))for i in range(3)if self.servant[i]<6 for j in range(3)if self.countDown[0][i][j]==0 and(t:=self.getSkillInfo(i,j,0))and min(t,self.stageTotal)<<8|self.getSkillInfo(i,j,1)<=self.stage<<8|self.stageTurn]+[(self.masterSkill[i][-1],1,(i,))for i in range(3)if self.countDown[1][i]==0 and self.masterSkill[i][0]and min(self.masterSkill[i][0],self.stageTotal)<<8|self.masterSkill[i][1]<=self.stage<<8|self.stageTurn]):
@@ -225,7 +232,24 @@ class ClassicTurn:
             while not Detect().isTurnBegin():pass
             Detect(.5)
     @logit(logger,logging.INFO)
-    def selectCard(self):return''.join((lambda hougu,sealed,color,resist,critical:(fgoDevice.device.perform('\x67\x68\x69\x64\x65\x66'[numpy.argmax([Detect.cache.getEnemyHp(i)for i in range(6)])],(500,))if any(hougu)or self.stageTurn==1 else 0,['678'[i]for i in sorted((i for i in range(3)if hougu[i]),key=lambda x:self.getHouguInfo(x,1))]+['12345'[i]for i in sorted(range(5),key=(lambda x:-color[x]*resist[x]*(not sealed[x])*(1+critical[x])))]if any(hougu)else(lambda group:['12345'[i]for i in(lambda choice:choice+tuple({0,1,2,3,4}-set(choice)))(logger.debug('cardRank'+','.join(('  'if i%5 else'\n')+f'({j}, {k:5.2f})'for i,(j,k)in enumerate(sorted([(card,(lambda colorChain,firstCardBonus:sum((firstCardBonus+[1.,1.2,1.4][i]*color[j])*(1+critical[j])*resist[j]*(not sealed[j])for i,j in enumerate(card))+(not any(sealed[i]for i in card))*(4.8*colorChain+(firstCardBonus+1.)*(3 if colorChain else 1.8)*(len({group[i]for i in card})==1)*resist[card[0]]))(len({color[i]for i in card})==1,.3*(color[card[0]]==1.1)))for card in permutations(range(5),3)],key=lambda x:-x[1]))))or max(permutations(range(5),3),key=lambda card:(lambda colorChain,firstCardBonus:sum((firstCardBonus+[1.,1.2,1.4][i]*color[j])*(1+critical[j])*resist[j]*(not sealed[j])for i,j in enumerate(card))+(not any(sealed[i]for i in card))*(4.8*colorChain+(firstCardBonus+1.)*(3 if colorChain else 1.8)*(len({group[i]for i in card})==1)*resist[card[0]]))(len({color[i]for i in card})==1,.3*(color[card[0]]==1.1))))])(Detect.cache.getCardGroup()))[1])([self.servant[i]<6 and j and(t:=self.getHouguInfo(i,0))and self.stage>=min(t,self.stageTotal)for i,j in enumerate(Detect().isHouguReady())],Detect.cache.isCardSealed(),[[.8,1.,1.1][i]for i in Detect.cache.getCardColor()],[[1.,1.7,.6][i]for i in Detect.cache.getCardResist()],[i/10 for i in Detect.cache.getCardCriticalRate()]))
+    def selectCard(self):
+        hougu=[self.servant[i]<6 and ready and(t:=self.getHouguInfo(i,0))and self.stage>=min(t,self.stageTotal)for i,ready in enumerate(Detect().isHouguReady())]
+        sealed=Detect.cache.isCardSealed()
+        color=[[.8,1.,1.1][i]for i in Detect.cache.getCardColor()]
+        resist=[[1.,1.7,.6][i]for i in Detect.cache.getCardResist()]
+        critical=[i/10 for i in Detect.cache.getCardCriticalRate()]
+        if any(hougu)or self.stageTurn==1:self.selectEnemyTarget()
+        if any(hougu):
+            return''.join(['678'[i]for i in sorted((i for i in range(3)if hougu[i]),key=lambda x:self.getHouguInfo(x,1))]+['12345'[i]for i in sorted(range(5),key=lambda x:-color[x]*resist[x]*(not sealed[x])*(1+critical[x]))])
+        group=Detect.cache.getCardGroup()
+        def score(card):
+            colorChain=len({color[i]for i in card})==1
+            firstCardBonus=.3*(color[card[0]]==1.1)
+            return sum((firstCardBonus+[1.,1.2,1.4][i]*color[j])*(1+critical[j])*resist[j]*(not sealed[j])for i,j in enumerate(card))+(not any(sealed[i]for i in card))*(4.8*colorChain+(firstCardBonus+1.)*(3 if colorChain else 1.8)*(len({group[i]for i in card})==1)*resist[card[0]])
+        ranking=sorted([(card,score(card))for card in permutations(range(5),3)],key=lambda item:-item[1])
+        logger.debug('cardRank'+','.join(('  'if i%5 else'\n')+f'({card}, {value:5.2f})'for i,(card,value)in enumerate(ranking)))
+        choice=max(permutations(range(5),3),key=score)
+        return''.join('12345'[i]for i in choice+tuple({0,1,2,3,4}-set(choice)))
     def getSkillInfo(self,pos,skill,arg):return self.friendInfo[0][skill][arg]if self.friend[pos]and self.friendInfo[0][skill][arg]>=0 else self.skillInfo[self.orderChange[self.servant[pos]]][skill][arg]
     def getHouguInfo(self,pos,arg):return self.friendInfo[1][arg]if self.friend[pos]and self.friendInfo[1][arg]>=0 else self.houguInfo[self.orderChange[self.servant[pos]]][arg]
     def castServantSkill(self,pos,skill):
@@ -241,7 +265,7 @@ class ClassicTurn:
     def castMasterSkill(self,skill):
         self.countDown[1][skill]=15
         fgoDevice.device.perform('Q'+'WER'[skill],(300,300))
-        if self.masterSkill[skill][2]:
+        if self.masterSkill[skill][2]or(skill==1 and ClassicTurn.masterSkill2EnemyTarget):
             if skill==2 and self.masterSkill[2][3]:
                 if self.masterSkill[2][2]-1 not in self.servant or self.masterSkill[2][3]-1 in self.servant:return fgoDevice.device.perform('\xBB',(300,))
                 p=self.servant.index(self.masterSkill[2][2]-1)
@@ -251,7 +275,9 @@ class ClassicTurn:
                 while not Detect().isTurnBegin():pass
                 self.friend=[Detect(.5).isServantFriend(0),Detect.cache.isServantFriend(1),Detect.cache.isServantFriend(2)]
                 Detect.cache.setupServantDead(self.friend)
-            elif t:=Detect(.5).getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.masterSkill[skill][2]],(300,))
+            elif t:=Detect(.5).getSkillTargetCount():
+                if skill==1 and(target:=master_skill2_target_key(ClassicTurn.masterSkill2EnemyTarget)):fgoDevice.device.perform(target,(300,))
+                else:fgoDevice.device.perform(['3333','2244','3234'][t-1][self.masterSkill[skill][2]],(300,))
 class Turn:
     def __init__(self):
         self.stage=0
