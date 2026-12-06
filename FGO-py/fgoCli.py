@@ -4,6 +4,7 @@ import fgoKernel
 from functools import reduce,wraps
 from fgoLogging import getLogger,color
 from fgoTeamupParser import IniParser
+from fgoTeamupTarget import read_teamup_target
 logger=getLogger('Cli')
 
 prompt='FGO-py@{Device}({Team})> 'if os.getenv('NO_COLOR')else'FGO-py\033[32m@{Device}\033[36m({Team})\033[0m> '
@@ -185,6 +186,8 @@ Some commands support <command> [<subcommand> ...] {{-h, --help}} for further in
         fgoKernel.ClassicTurn.skillInfo=eval(self.teamup[arg.name]['skillInfo'])
         fgoKernel.ClassicTurn.houguInfo=eval(self.teamup[arg.name]['houguInfo'])
         fgoKernel.ClassicTurn.masterSkill=eval(self.teamup[arg.name]['masterSkill'])
+        fgoKernel.ClassicTurn.masterSkill2EnemyTarget=read_teamup_target(self.teamup[arg.name],'masterSkill2EnemyTarget')
+        fgoKernel.ClassicTurn.attackTarget=read_teamup_target(self.teamup[arg.name],'attackTarget')
         if arg.name!='DEFAULT':self.teamup_show(0)
     def teamup_save(self,arg):
         if self.currentTeam=='DEFAULT':return
@@ -192,6 +195,8 @@ Some commands support <command> [<subcommand> ...] {{-h, --help}} for further in
             'skillInfo':str(fgoKernel.ClassicTurn.skillInfo).replace(' ',''),
             'houguInfo':str(fgoKernel.ClassicTurn.houguInfo).replace(' ',''),
             'masterSkill':str(fgoKernel.ClassicTurn.masterSkill).replace(' ',''),
+            'masterSkill2EnemyTarget':str(fgoKernel.ClassicTurn.masterSkill2EnemyTarget),
+            'attackTarget':str(fgoKernel.ClassicTurn.attackTarget),
         }
         with open('fgoTeamup.ini','w')as f:self.teamup.write(f)
         self.config.save()

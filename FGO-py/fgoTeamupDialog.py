@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'fgoTeamupDialog.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.5.1
+## Created by: Qt User Interface Compiler version 6.9.2
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -31,7 +31,7 @@ class Ui_Teamup(object):
         self.LAYOUT_TEAM.setObjectName(u"LAYOUT_TEAM")
         self.CBB_TEAM = QComboBox(Teamup)
         self.CBB_TEAM.setObjectName(u"CBB_TEAM")
-        sizePolicy = QSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        sizePolicy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.CBB_TEAM.sizePolicy().hasHeightForWidth())
@@ -42,13 +42,13 @@ class Ui_Teamup(object):
 
         self.BTN_SAVE = QPushButton(Teamup)
         self.BTN_SAVE.setObjectName(u"BTN_SAVE")
-        self.BTN_SAVE.setCursor(QCursor(Qt.PointingHandCursor))
+        self.BTN_SAVE.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
 
         self.LAYOUT_TEAM.addWidget(self.BTN_SAVE)
 
         self.BTN_RESET = QPushButton(Teamup)
         self.BTN_RESET.setObjectName(u"BTN_RESET")
-        self.BTN_RESET.setCursor(QCursor(Qt.PointingHandCursor))
+        self.BTN_RESET.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
 
         self.LAYOUT_TEAM.addWidget(self.BTN_RESET)
 
@@ -62,7 +62,7 @@ class Ui_Teamup(object):
         self.LBL_SKILLINFO.setObjectName(u"LBL_SKILLINFO")
         self.LBL_SKILLINFO.setMaximumSize(QSize(16777215, 28))
 
-        self.LAYOUT_INFO.setWidget(0, QFormLayout.LabelRole, self.LBL_SKILLINFO)
+        self.LAYOUT_INFO.setWidget(0, QFormLayout.ItemRole.LabelRole, self.LBL_SKILLINFO)
 
         self.LAYOUT_INFO_TEAM = QFormLayout()
         self.LAYOUT_INFO_TEAM.setObjectName(u"LAYOUT_INFO_TEAM")
@@ -72,7 +72,7 @@ class Ui_Teamup(object):
         self.LBL_TEAM_0.setMaximumSize(QSize(8, 25))
         self.LBL_TEAM_0.setAlignment(Qt.AlignCenter)
 
-        self.LAYOUT_INFO_TEAM.setWidget(0, QFormLayout.LabelRole, self.LBL_TEAM_0)
+        self.LAYOUT_INFO_TEAM.setWidget(0, QFormLayout.ItemRole.LabelRole, self.LBL_TEAM_0)
 
         self.LAYOUT_INFO_TEAM_0 = QHBoxLayout()
         self.LAYOUT_INFO_TEAM_0.setObjectName(u"LAYOUT_INFO_TEAM_0")
@@ -121,7 +121,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_0.addWidget(self.TXT_SKILL_0_0_3)
 
-        self.SPACER_TEAM_0_0 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_0_0 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_0.addItem(self.SPACER_TEAM_0_0)
 
@@ -170,7 +170,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_0.addWidget(self.TXT_SKILL_0_1_3)
 
-        self.SPACER_TEAM_0_1 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_0_1 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_0.addItem(self.SPACER_TEAM_0_1)
 
@@ -219,7 +219,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_0.addWidget(self.TXT_SKILL_0_2_3)
 
-        self.SPACER_TEAM_0_2 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_0_2 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_0.addItem(self.SPACER_TEAM_0_2)
 
@@ -246,7 +246,7 @@ class Ui_Teamup(object):
         self.LAYOUT_INFO_TEAM_0.addWidget(self.TXT_HOUGU_0_1)
 
 
-        self.LAYOUT_INFO_TEAM.setLayout(0, QFormLayout.FieldRole, self.LAYOUT_INFO_TEAM_0)
+        self.LAYOUT_INFO_TEAM.setLayout(0, QFormLayout.ItemRole.FieldRole, self.LAYOUT_INFO_TEAM_0)
 
         self.LBL_TEAM_1 = QLabel(Teamup)
         self.LBL_TEAM_1.setObjectName(u"LBL_TEAM_1")
@@ -254,7 +254,7 @@ class Ui_Teamup(object):
         self.LBL_TEAM_1.setMaximumSize(QSize(8, 25))
         self.LBL_TEAM_1.setAlignment(Qt.AlignCenter)
 
-        self.LAYOUT_INFO_TEAM.setWidget(1, QFormLayout.LabelRole, self.LBL_TEAM_1)
+        self.LAYOUT_INFO_TEAM.setWidget(1, QFormLayout.ItemRole.LabelRole, self.LBL_TEAM_1)
 
         self.LBL_TEAM_2 = QLabel(Teamup)
         self.LBL_TEAM_2.setObjectName(u"LBL_TEAM_2")
@@ -262,7 +262,7 @@ class Ui_Teamup(object):
         self.LBL_TEAM_2.setMaximumSize(QSize(8, 25))
         self.LBL_TEAM_2.setAlignment(Qt.AlignCenter)
 
-        self.LAYOUT_INFO_TEAM.setWidget(2, QFormLayout.LabelRole, self.LBL_TEAM_2)
+        self.LAYOUT_INFO_TEAM.setWidget(2, QFormLayout.ItemRole.LabelRole, self.LBL_TEAM_2)
 
         self.LBL_TEAM_3 = QLabel(Teamup)
         self.LBL_TEAM_3.setObjectName(u"LBL_TEAM_3")
@@ -270,7 +270,7 @@ class Ui_Teamup(object):
         self.LBL_TEAM_3.setMaximumSize(QSize(8, 25))
         self.LBL_TEAM_3.setAlignment(Qt.AlignCenter)
 
-        self.LAYOUT_INFO_TEAM.setWidget(3, QFormLayout.LabelRole, self.LBL_TEAM_3)
+        self.LAYOUT_INFO_TEAM.setWidget(3, QFormLayout.ItemRole.LabelRole, self.LBL_TEAM_3)
 
         self.LBL_TEAM_4 = QLabel(Teamup)
         self.LBL_TEAM_4.setObjectName(u"LBL_TEAM_4")
@@ -278,7 +278,7 @@ class Ui_Teamup(object):
         self.LBL_TEAM_4.setMaximumSize(QSize(8, 25))
         self.LBL_TEAM_4.setAlignment(Qt.AlignCenter)
 
-        self.LAYOUT_INFO_TEAM.setWidget(4, QFormLayout.LabelRole, self.LBL_TEAM_4)
+        self.LAYOUT_INFO_TEAM.setWidget(4, QFormLayout.ItemRole.LabelRole, self.LBL_TEAM_4)
 
         self.LBL_TEAM_5 = QLabel(Teamup)
         self.LBL_TEAM_5.setObjectName(u"LBL_TEAM_5")
@@ -286,7 +286,7 @@ class Ui_Teamup(object):
         self.LBL_TEAM_5.setMaximumSize(QSize(8, 25))
         self.LBL_TEAM_5.setAlignment(Qt.AlignCenter)
 
-        self.LAYOUT_INFO_TEAM.setWidget(5, QFormLayout.LabelRole, self.LBL_TEAM_5)
+        self.LAYOUT_INFO_TEAM.setWidget(5, QFormLayout.ItemRole.LabelRole, self.LBL_TEAM_5)
 
         self.LAYOUT_INFO_TEAM_1 = QHBoxLayout()
         self.LAYOUT_INFO_TEAM_1.setObjectName(u"LAYOUT_INFO_TEAM_1")
@@ -335,7 +335,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_1.addWidget(self.TXT_SKILL_1_0_3)
 
-        self.SPACER_TEAM_1_0 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_1_0 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_1.addItem(self.SPACER_TEAM_1_0)
 
@@ -384,7 +384,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_1.addWidget(self.TXT_SKILL_1_1_3)
 
-        self.SPACER_TEAM_1_1 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_1_1 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_1.addItem(self.SPACER_TEAM_1_1)
 
@@ -433,7 +433,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_1.addWidget(self.TXT_SKILL_1_2_3)
 
-        self.SPACER_TEAM_1_2 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_1_2 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_1.addItem(self.SPACER_TEAM_1_2)
 
@@ -460,7 +460,7 @@ class Ui_Teamup(object):
         self.LAYOUT_INFO_TEAM_1.addWidget(self.TXT_HOUGU_1_1)
 
 
-        self.LAYOUT_INFO_TEAM.setLayout(1, QFormLayout.FieldRole, self.LAYOUT_INFO_TEAM_1)
+        self.LAYOUT_INFO_TEAM.setLayout(1, QFormLayout.ItemRole.FieldRole, self.LAYOUT_INFO_TEAM_1)
 
         self.LAYOUT_INFO_TEAM_2 = QHBoxLayout()
         self.LAYOUT_INFO_TEAM_2.setObjectName(u"LAYOUT_INFO_TEAM_2")
@@ -509,7 +509,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_2.addWidget(self.TXT_SKILL_2_0_3)
 
-        self.SPACER_TEAM_2_0 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_2_0 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_2.addItem(self.SPACER_TEAM_2_0)
 
@@ -558,7 +558,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_2.addWidget(self.TXT_SKILL_2_1_3)
 
-        self.SPACER_TEAM_2_1 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_2_1 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_2.addItem(self.SPACER_TEAM_2_1)
 
@@ -607,7 +607,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_2.addWidget(self.TXT_SKILL_2_2_3)
 
-        self.SPACER_TEAM_2_2 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_2_2 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_2.addItem(self.SPACER_TEAM_2_2)
 
@@ -634,7 +634,7 @@ class Ui_Teamup(object):
         self.LAYOUT_INFO_TEAM_2.addWidget(self.TXT_HOUGU_2_1)
 
 
-        self.LAYOUT_INFO_TEAM.setLayout(2, QFormLayout.FieldRole, self.LAYOUT_INFO_TEAM_2)
+        self.LAYOUT_INFO_TEAM.setLayout(2, QFormLayout.ItemRole.FieldRole, self.LAYOUT_INFO_TEAM_2)
 
         self.LAYOUT_INFO_TEAM_3 = QHBoxLayout()
         self.LAYOUT_INFO_TEAM_3.setObjectName(u"LAYOUT_INFO_TEAM_3")
@@ -683,7 +683,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_3.addWidget(self.TXT_SKILL_3_0_3)
 
-        self.SPACER_TEAM_3_0 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_3_0 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_3.addItem(self.SPACER_TEAM_3_0)
 
@@ -732,7 +732,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_3.addWidget(self.TXT_SKILL_3_1_3)
 
-        self.SPACER_TEAM_3_1 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_3_1 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_3.addItem(self.SPACER_TEAM_3_1)
 
@@ -781,7 +781,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_3.addWidget(self.TXT_SKILL_3_2_3)
 
-        self.SPACER_TEAM_3_2 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_3_2 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_3.addItem(self.SPACER_TEAM_3_2)
 
@@ -808,7 +808,7 @@ class Ui_Teamup(object):
         self.LAYOUT_INFO_TEAM_3.addWidget(self.TXT_HOUGU_3_1)
 
 
-        self.LAYOUT_INFO_TEAM.setLayout(3, QFormLayout.FieldRole, self.LAYOUT_INFO_TEAM_3)
+        self.LAYOUT_INFO_TEAM.setLayout(3, QFormLayout.ItemRole.FieldRole, self.LAYOUT_INFO_TEAM_3)
 
         self.LAYOUT_INFO_TEAM_4 = QHBoxLayout()
         self.LAYOUT_INFO_TEAM_4.setObjectName(u"LAYOUT_INFO_TEAM_4")
@@ -857,7 +857,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_4.addWidget(self.TXT_SKILL_4_0_3)
 
-        self.SPACER_TEAM_4_0 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_4_0 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_4.addItem(self.SPACER_TEAM_4_0)
 
@@ -906,7 +906,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_4.addWidget(self.TXT_SKILL_4_1_3)
 
-        self.SPACER_TEAM_4_1 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_4_1 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_4.addItem(self.SPACER_TEAM_4_1)
 
@@ -955,7 +955,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_4.addWidget(self.TXT_SKILL_4_2_3)
 
-        self.SPACER_TEAM_4_2 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_4_2 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_4.addItem(self.SPACER_TEAM_4_2)
 
@@ -982,7 +982,7 @@ class Ui_Teamup(object):
         self.LAYOUT_INFO_TEAM_4.addWidget(self.TXT_HOUGU_4_1)
 
 
-        self.LAYOUT_INFO_TEAM.setLayout(4, QFormLayout.FieldRole, self.LAYOUT_INFO_TEAM_4)
+        self.LAYOUT_INFO_TEAM.setLayout(4, QFormLayout.ItemRole.FieldRole, self.LAYOUT_INFO_TEAM_4)
 
         self.LAYOUT_INFO_TEAM_5 = QHBoxLayout()
         self.LAYOUT_INFO_TEAM_5.setObjectName(u"LAYOUT_INFO_TEAM_5")
@@ -1031,7 +1031,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_5.addWidget(self.TXT_SKILL_5_0_3)
 
-        self.SPACER_TEAM_5_0 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_5_0 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_5.addItem(self.SPACER_TEAM_5_0)
 
@@ -1080,7 +1080,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_5.addWidget(self.TXT_SKILL_5_1_3)
 
-        self.SPACER_TEAM_5_1 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_5_1 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_5.addItem(self.SPACER_TEAM_5_1)
 
@@ -1129,7 +1129,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_TEAM_5.addWidget(self.TXT_SKILL_5_2_3)
 
-        self.SPACER_TEAM_5_2 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_TEAM_5_2 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_TEAM_5.addItem(self.SPACER_TEAM_5_2)
 
@@ -1156,16 +1156,16 @@ class Ui_Teamup(object):
         self.LAYOUT_INFO_TEAM_5.addWidget(self.TXT_HOUGU_5_1)
 
 
-        self.LAYOUT_INFO_TEAM.setLayout(5, QFormLayout.FieldRole, self.LAYOUT_INFO_TEAM_5)
+        self.LAYOUT_INFO_TEAM.setLayout(5, QFormLayout.ItemRole.FieldRole, self.LAYOUT_INFO_TEAM_5)
 
 
-        self.LAYOUT_INFO.setLayout(0, QFormLayout.FieldRole, self.LAYOUT_INFO_TEAM)
+        self.LAYOUT_INFO.setLayout(0, QFormLayout.ItemRole.FieldRole, self.LAYOUT_INFO_TEAM)
 
         self.LBL_MASTER = QLabel(Teamup)
         self.LBL_MASTER.setObjectName(u"LBL_MASTER")
         self.LBL_MASTER.setMaximumSize(QSize(16777215, 28))
 
-        self.LAYOUT_INFO.setWidget(1, QFormLayout.LabelRole, self.LBL_MASTER)
+        self.LAYOUT_INFO.setWidget(1, QFormLayout.ItemRole.LabelRole, self.LBL_MASTER)
 
         self.LAYOUT_INFO_MASTER = QHBoxLayout()
         self.LAYOUT_INFO_MASTER.setObjectName(u"LAYOUT_INFO_MASTER")
@@ -1214,7 +1214,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_MASTER.addWidget(self.TXT_MASTER_0_3)
 
-        self.SPACER_MASTER_0 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_MASTER_0 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_MASTER.addItem(self.SPACER_MASTER_0)
 
@@ -1263,7 +1263,7 @@ class Ui_Teamup(object):
 
         self.LAYOUT_INFO_MASTER.addWidget(self.TXT_MASTER_1_3)
 
-        self.SPACER_MASTER_1 = QSpacerItem(0, 0, QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.SPACER_MASTER_1 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.LAYOUT_INFO_MASTER.addItem(self.SPACER_MASTER_1)
 
@@ -1324,7 +1324,29 @@ class Ui_Teamup(object):
         self.LAYOUT_INFO_MASTER.addWidget(self.TXT_MASTER_2_4)
 
 
-        self.LAYOUT_INFO.setLayout(1, QFormLayout.FieldRole, self.LAYOUT_INFO_MASTER)
+        self.LAYOUT_INFO.setLayout(1, QFormLayout.ItemRole.FieldRole, self.LAYOUT_INFO_MASTER)
+
+        self.LBL_MASTER_SKILL2_TARGET = QLabel(Teamup)
+        self.LBL_MASTER_SKILL2_TARGET.setObjectName(u"LBL_MASTER_SKILL2_TARGET")
+
+        self.LAYOUT_INFO.setWidget(2, QFormLayout.ItemRole.LabelRole, self.LBL_MASTER_SKILL2_TARGET)
+
+        self.CBB_MASTER_SKILL2_TARGET = QComboBox(Teamup)
+        self.CBB_MASTER_SKILL2_TARGET.setObjectName(u"CBB_MASTER_SKILL2_TARGET")
+        self.CBB_MASTER_SKILL2_TARGET.setMinimumSize(QSize(120, 25))
+
+        self.LAYOUT_INFO.setWidget(2, QFormLayout.ItemRole.FieldRole, self.CBB_MASTER_SKILL2_TARGET)
+
+        self.LBL_ATTACK_TARGET = QLabel(Teamup)
+        self.LBL_ATTACK_TARGET.setObjectName(u"LBL_ATTACK_TARGET")
+
+        self.LAYOUT_INFO.setWidget(3, QFormLayout.ItemRole.LabelRole, self.LBL_ATTACK_TARGET)
+
+        self.CBB_ATTACK_TARGET = QComboBox(Teamup)
+        self.CBB_ATTACK_TARGET.setObjectName(u"CBB_ATTACK_TARGET")
+        self.CBB_ATTACK_TARGET.setMinimumSize(QSize(120, 25))
+
+        self.LAYOUT_INFO.setWidget(3, QFormLayout.ItemRole.FieldRole, self.CBB_ATTACK_TARGET)
 
 
         self.verticalLayout.addLayout(self.LAYOUT_INFO)
@@ -1658,6 +1680,14 @@ class Ui_Teamup(object):
 #endif // QT_CONFIG(statustip)
 #if QT_CONFIG(statustip)
         self.TXT_MASTER_2_4.setStatusTip(QCoreApplication.translate("Teamup", u"\u4f18\u5148\u7ea7,\u8d8a\u5c0f\u8d8a\u4f18\u5148", None))
+#endif // QT_CONFIG(statustip)
+        self.LBL_MASTER_SKILL2_TARGET.setText(QCoreApplication.translate("Teamup", u"\u5fa1\u4e3b\u4e8c\u6280\u80fd\u654c\u65b9\u76ee\u6807", None))
+#if QT_CONFIG(statustip)
+        self.CBB_MASTER_SKILL2_TARGET.setStatusTip(QCoreApplication.translate("Teamup", u"\u5fa1\u4e3b\u4e8c\u6280\u80fd\u7684\u654c\u65b9\u76ee\u6807,1/2/3\u5bf9\u5e94g/h/i,\u81ea\u52a8\u4fdd\u7559\u65e7\u76ee\u6807\u914d\u7f6e", None))
+#endif // QT_CONFIG(statustip)
+        self.LBL_ATTACK_TARGET.setText(QCoreApplication.translate("Teamup", u"\u653b\u51fb\u76ee\u6807", None))
+#if QT_CONFIG(statustip)
+        self.CBB_ATTACK_TARGET.setStatusTip(QCoreApplication.translate("Teamup", u"\u653b\u51fb\u76ee\u6807,1/2/3\u5bf9\u5e94g/h/i,\u76ee\u6807\u4e0d\u53ef\u7528\u65f6\u81ea\u52a8\u9009\u62e9\u5f53\u524dHP\u6700\u9ad8\u7684\u654c\u4eba", None))
 #endif // QT_CONFIG(statustip)
     # retranslateUi
 
