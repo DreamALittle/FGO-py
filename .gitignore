@@ -22,3 +22,8 @@ Log*.txt
 fgoConfig.json
 launch*
 halt*
+FGO-py/.vs/
+FGO-py/fgoDetect.py.bak
+FGO-py/fgoImage/friend/TM.png
+FGO-py/fgoImage/friend/unused/
+FGO-py/fgoTeamup.ini
