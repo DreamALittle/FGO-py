@@ -35,6 +35,9 @@ class ClassicTargetingTests(unittest.TestCase):
 
     def test_master_skill_two_enemy_target_is_routed_independently(self):
         self.assertEqual(master_skill2_enemy_target_key(1,1),'g')
+        self.assertEqual(master_skill2_enemy_target_key(1,3,[100,200,300,0,0,0]),'i')
+        self.assertEqual(master_skill2_enemy_target_key(1,3,[100,200,0,0,0,0]),'h')
+        self.assertIsNone(master_skill2_enemy_target_key(1,3,[0,0,0,0,0,0]))
         self.assertIsNone(master_skill2_enemy_target_key(0,1))
 
     def test_attack_target_uses_configured_living_enemy(self):
@@ -74,6 +77,7 @@ class ClassicTargetingTests(unittest.TestCase):
             cache=None
             def __init__(self,*args):pass
             def getSkillTargetCount(self):return 0
+            def getEnemyHp(self,pos):return [100,200,300,0,0,0][pos]
             def isSkillNone(self):return False
             def isSkillCastFailed(self):return False
             def isTurnBegin(self):return True

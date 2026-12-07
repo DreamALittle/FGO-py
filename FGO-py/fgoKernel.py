@@ -279,8 +279,9 @@ class ClassicTurn:
                 Detect.cache.setupServantDead(self.friend)
             elif skill==1 and ClassicTurn.masterSkill2EnemyTarget:
                 # The enemy selector can resolve before screenshot-based target detection completes.
-                if target:=master_skill2_enemy_target_key(skill,ClassicTurn.masterSkill2EnemyTarget):
-                    logger.info(f'Master skill 2 targeting enemy {ClassicTurn.masterSkill2EnemyTarget} with key {target}')
+                enemyHp=[Detect.cache.getEnemyHp(i)for i in range(6)]
+                if target:=master_skill2_enemy_target_key(skill,ClassicTurn.masterSkill2EnemyTarget,enemyHp):
+                    logger.info(f'Master skill 2 targeting preferred enemy {ClassicTurn.masterSkill2EnemyTarget} with key {target}')
                     fgoDevice.device.perform(target,(300,))
                 else:logger.warning('Invalid Master skill 2 enemy target')
             elif t:=Detect(.5).getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.masterSkill[skill][2]],(300,))
