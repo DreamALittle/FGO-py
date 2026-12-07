@@ -253,6 +253,7 @@ class ClassicTurn:
     def getSkillInfo(self,pos,skill,arg):return self.friendInfo[0][skill][arg]if self.friend[pos]and self.friendInfo[0][skill][arg]>=0 else self.skillInfo[self.orderChange[self.servant[pos]]][skill][arg]
     def getHouguInfo(self,pos,arg):return self.friendInfo[1][arg]if self.friend[pos]and self.friendInfo[1][arg]>=0 else self.houguInfo[self.orderChange[self.servant[pos]]][arg]
     def castServantSkill(self,pos,skill):
+        logger.info(f'Cast servant skill {pos+1}-{skill+1} from team slot {self.orderChange[self.servant[pos]]+1}')
         fgoDevice.device.press(('ASD','FGH','JKL')[pos][skill])
         self.countDown[0][pos][skill]=1
         if Detect(.7).isSkillNone():
@@ -277,9 +278,11 @@ class ClassicTurn:
                 while not Detect().isTurnBegin():pass
                 self.friend=[Detect(.5).isServantFriend(0),Detect.cache.isServantFriend(1),Detect.cache.isServantFriend(2)]
                 Detect.cache.setupServantDead(self.friend)
+                skills=[[self.getSkillInfo(p,j,k)for k in range(4)]for j in range(3)]
+                logger.info(f'Swapped in team slot {self.orderChange[self.servant[p]]+1} at field position {p+1}; skill settings {skills}')
             elif skill==1 and ClassicTurn.masterSkill2EnemyTarget:
-                # The enemy selector can resolve before screenshot-based target detection completes.
-                enemyHp=[Detect.cache.getEnemyHp(i)for i in range(6)]
+                enemy=Detect(.5)
+                enemyHp=[enemy.getEnemyHp(i)for i in range(6)]
                 if target:=master_skill2_enemy_target_key(skill,ClassicTurn.masterSkill2EnemyTarget,enemyHp):
                     logger.info(f'Master skill 2 targeting preferred enemy {ClassicTurn.masterSkill2EnemyTarget} with key {target}')
                     fgoDevice.device.perform(target,(300,))

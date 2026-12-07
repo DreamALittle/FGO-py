@@ -76,9 +76,9 @@ class ClassicTargetingTests(unittest.TestCase):
 
         class FakeDetect:
             cache=None
-            def __init__(self,*args):pass
+            def __init__(self,*args):self.enemyHp=[100,200,300,0,0,0]
             def getSkillTargetCount(self):return 0
-            def getEnemyHp(self,pos):return [100,200,300,0,0,0][pos]
+            def getEnemyHp(self,pos):return self.enemyHp[pos]
             def isSkillNone(self):return False
             def isSkillCastFailed(self):return False
             def isTurnBegin(self):return True
@@ -86,6 +86,7 @@ class ClassicTargetingTests(unittest.TestCase):
             def setupServantDead(self,friend):pass
 
         FakeDetect.cache=FakeDetect()
+        FakeDetect.cache.getEnemyHp=Mock(return_value=0)
         device=Mock()
         skill_info=[[[0,0,0,0]for _ in range(3)]for _ in range(6)]
         skill_info[3]=[[1,1,0,1]for _ in range(3)]
@@ -112,6 +113,7 @@ class ClassicTargetingTests(unittest.TestCase):
             call('\x08',(2300,)),
         ])
         self.assertEqual([call.args[0] for call in device.press.call_args_list],['J','K','L'])
+        FakeDetect.cache.getEnemyHp.assert_not_called()
 
 
 if __name__ == '__main__':
