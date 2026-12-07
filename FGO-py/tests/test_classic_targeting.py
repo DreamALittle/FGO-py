@@ -29,14 +29,15 @@ def load_kernel_without_file_logging():
 class ClassicTargetingTests(unittest.TestCase):
     def test_master_skill_two_target_maps_to_enemy_keys(self):
         self.assertEqual(
-            [master_skill2_target_key(target) for target in range(4)],
-            [None, 'g', 'h', 'i'],
+            [master_skill2_target_key(target) for target in range(8)],
+            [None, 'g', 'h', 'i', 'd', 'e', 'f', None],
         )
 
     def test_master_skill_two_enemy_target_is_routed_independently(self):
         self.assertEqual(master_skill2_enemy_target_key(1,1),'g')
         self.assertEqual(master_skill2_enemy_target_key(1,3,[100,200,300,0,0,0]),'i')
         self.assertEqual(master_skill2_enemy_target_key(1,3,[100,200,0,0,0,0]),'h')
+        self.assertEqual(master_skill2_enemy_target_key(1,3,[100,200,0,0,0,300]),'f')
         self.assertIsNone(master_skill2_enemy_target_key(1,3,[0,0,0,0,0,0]))
         self.assertIsNone(master_skill2_enemy_target_key(0,1))
 

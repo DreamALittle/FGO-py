@@ -2,7 +2,7 @@ def read_teamup_target(section,key):
     return section.getint(key,fallback=0)
 
 def master_skill2_target_key(target):
-    return'\x67\x68\x69'[target-1]if target in(1,2,3)else None
+    return'\x67\x68\x69\x64\x65\x66'[target-1]if target in range(1,7)else None
 
 def master_skill2_enemy_target_key(skill,target,enemyHp=None):
     if skill!=1:return None
