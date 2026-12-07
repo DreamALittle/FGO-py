@@ -114,7 +114,7 @@ class XDetectBase(metaclass=logMeta(logger)):
     def isBattleDefeated(self):return self._compare(self.tmpl.DEFEATED,(603,100,690,176))
     def isBattleFinished(self):return self._compare(self.tmpl.DROPITEM,(110,30,264,76))
     def isBattleFormation(self):return self._compare(self.tmpl.BATTLEBEGIN,(1070,632,1270,710))
-    def isChooseFriend(self):return any(self._compare(i,(1189,190,1210,243))for i in(self.tmpl.CHOOSEFRIEND,self.tmpl.CHOOSEFRIENDEX))
+    def isChooseFriend(self):return any(self._compare(i,(1185,166,1220,720))for i in(self.tmpl.CHOOSEFRIEND,self.tmpl.CHOOSEFRIENDEX))
     def isCardSealed(self):return[self._compare(self.tmpl.CHARASEALED,(76+257*i,479,225+257*i,533),.3)or any(self._compare(j,(44+257*i,492,68+257*i,528),.14)for j in(self.tmpl.CARDSEALEDARTS,self.tmpl.CARDSEALEDQUICK,self.tmpl.CARDSEALEDBUSTER))for i in range(5)]
     def isFriendListEnd(self):return self._isListEnd((1255,709))
     def isHouguReady(self,that=None):return(lambda that:[not any(that._compare(j,(313+231*i,172,515+231*i,258),.52)for j in(self.tmpl.HOUGUSEALED,self.tmpl.CHARASEALED))and(numpy.mean(self._crop((144+319*i,679,156+319*i,684)))>55 or numpy.mean(that._crop((144+319*i,679,156+319*i,684)))>55)for i in range(3)])((time.sleep(.15),type(self)())[1]if that is None else that)
@@ -205,9 +205,14 @@ class XDetectBase(metaclass=logMeta(logger)):
         rect=(13,166,1233,720)
         if (pos:=self._find(img,rect,.04)) is not None:return pos
         image,mask=img
+        height,width=image.shape[:2]
+        x1,x2=round(width*.12),round(width*.88)
+        y1,y2=round(height*.22),round(height*.78)
+        image=image[y1:y2,x1:x2]
+        mask=mask[y1:y2,x1:x2]
         region=self._crop(rect)
         best=None
-        for scale in(.7,.75,.8,.85,.9,1.,1.1,1.2,1.25):
+        for scale in(.55,.6,.65,.7,.75,.8,.85,.9,1.,1.1,1.2,1.25):
             size=(round(image.shape[1]*scale),round(image.shape[0]*scale))
             if size[0]>region.shape[1] or size[1]>region.shape[0]:continue
             scaled=cv2.resize(image,size,interpolation=cv2.INTER_CUBIC)
