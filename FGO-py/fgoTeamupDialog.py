@@ -1362,7 +1362,7 @@ class Ui_Teamup(object):
         self.retranslateUi(Teamup)
         self.buttonBox.accepted.connect(Teamup.accept)
         self.buttonBox.rejected.connect(Teamup.reject)
-        self.CBB_TEAM.textActivated.connect(Teamup.load)
+        self.CBB_TEAM.currentTextChanged.connect(Teamup.load)
         self.BTN_SAVE.clicked.connect(Teamup.save)
         self.BTN_RESET.clicked.connect(Teamup.reset)
 

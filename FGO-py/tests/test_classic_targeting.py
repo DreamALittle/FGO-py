@@ -84,14 +84,14 @@ class ClassicTargetingTests(unittest.TestCase):
         with patch.object(kernel,'Detect',FakeDetect), \
              patch.object(kernel.fgoDevice,'device',device), \
              patch.object(kernel.ClassicTurn,'masterSkill',master_skill), \
-             patch.object(kernel.ClassicTurn,'masterSkill2EnemyTarget',1):
+             patch.object(kernel.ClassicTurn,'masterSkill2EnemyTarget',3):
             turn=kernel.ClassicTurn()
             turn.castMasterSkill(1)
             turn.castMasterSkill(2)
 
         self.assertEqual(device.perform.call_args_list,[
             call('QE',(300,300)),
-            call('g',(300,)),
+            call('i',(300,)),
             call('QR',(300,300)),
             call(('U','I','Z'),(300,300,2600)),
             call('\x08',(2300,)),
