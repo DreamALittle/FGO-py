@@ -133,6 +133,17 @@ class XDetectBase(metaclass=logMeta(logger)):
     def isSkillNone(self):return self._compare(self.tmpl.CROSS,(1070,45,1105,79))or self._compare(self.tmpl.CROSS,(1093,164,1126,196))
     def isSkillReady(self,i,j):
         return not self._compare(self.tmpl.STILL,self._fieldSkillRect(i,j),.2)
+    def isMasterSkillMenuOpen(self):
+        openSlots=0
+        for key in 'WER':
+            x,y=KEYMAP[key]
+            gray=cv2.cvtColor(self._crop((x-35,y-39,x+35,y+33)),cv2.COLOR_BGR2GRAY)
+            edges=cv2.Canny(gray,60,150)
+            border=numpy.zeros(edges.shape,dtype=bool)
+            border[:5,:]=border[-5:,:]=True
+            border[:,:5]=border[:,-5:]=True
+            openSlots+=numpy.mean(edges[border]>0)>.27
+        return fuse.reset(self)if openSlots>=2 else False
     def isSpecialDropRainbowBox(self):return self._compare(self.tmpl.RAINBOW,(957,2,990,40),.1)
     def isSpecialDropSuspended(self):return self._compare(self.tmpl.CLOSE,(6,14,28,68))
     def isSummonContinue(self):return self._compare(self.tmpl.SUMMONCONTINUE,(642,639,883,707))

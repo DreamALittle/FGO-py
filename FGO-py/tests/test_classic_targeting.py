@@ -11,7 +11,12 @@ from fgoTeamupParser import IniParser
 from fgoTeamupTarget import master_skill2_enemy_target_key,master_skill2_target_key,read_teamup_target,select_attack_target
 
 
+_kernel=None
+
+
 def load_kernel_without_file_logging():
+    global _kernel
+    if _kernel is not None:return _kernel
     logging_module=types.ModuleType('fgoLogging')
     logging_module.getLogger=logging.getLogger
     logging_module.logit=lambda logger,*args,**kwargs:lambda func:func
@@ -23,7 +28,8 @@ def load_kernel_without_file_logging():
             import fgoKernel
     finally:
         os.chdir(working_directory)
-    return fgoKernel
+    _kernel=fgoKernel
+    return _kernel
 
 
 class ClassicTargetingTests(unittest.TestCase):
@@ -76,8 +82,10 @@ class ClassicTargetingTests(unittest.TestCase):
 
         class FakeDetect:
             cache=None
+            masterSkillMenuOpen=False
             def __init__(self,*args):self.enemyHp=[100,200,300,0,0,0]
             def getSkillTargetCount(self):return 0
+            def isMasterSkillMenuOpen(self):return self.masterSkillMenuOpen
             def getEnemyHp(self,pos):return self.enemyHp[pos]
             def isSkillNone(self):return False
             def isSkillCastFailed(self):return False
@@ -96,6 +104,10 @@ class ClassicTargetingTests(unittest.TestCase):
              patch.object(kernel.ClassicTurn,'skillInfo',skill_info), \
              patch.object(kernel.ClassicTurn,'masterSkill',master_skill), \
              patch.object(kernel.ClassicTurn,'masterSkill2EnemyTarget',3):
+            def perform(keys,waits):
+                if keys=='Q':FakeDetect.masterSkillMenuOpen=True
+                elif isinstance(keys,str) and keys in 'WER':FakeDetect.masterSkillMenuOpen=False
+            device.perform.side_effect=perform
             turn=kernel.ClassicTurn()
             turn.stage=turn.stageTurn=turn.stageTotal=1
             turn.friend=[False,False,False]
@@ -105,15 +117,87 @@ class ClassicTargetingTests(unittest.TestCase):
             self.assertEqual(turn.countDown[0][2],[0,0,0])
             turn.dispatchSkill()
 
-        self.assertEqual(device.perform.call_args_list[:5],[
-            call('QE',(300,300)),
-            call('i',(300,)),
-            call('QR',(300,300)),
-            call(('U','I','Z'),(300,300,2600)),
-            call('\x08',(2300,)),
+        self.assertEqual(device.perform.call_args_list[:7],[
+            call('Q',(1000,)),
+            call('E',(1000,)),
+            call('i',(1000,)),
+            call('Q',(1000,)),
+            call('R',(1000,)),
+            call(('U','I','Z'),(1000,1000,3500)),
+            call('\x08',(3000,)),
         ])
         self.assertEqual([call.args[0] for call in device.press.call_args_list],['J','K','L'])
         FakeDetect.cache.getEnemyHp.assert_not_called()
+
+    def test_master_skill_stops_before_attack_if_menu_does_not_open(self):
+        kernel=load_kernel_without_file_logging()
+
+        class FakeDetect:
+            cache=None
+            def __init__(self,*args):pass
+            def isMasterSkillMenuOpen(self):return False
+
+        device=Mock()
+        with patch.object(kernel,'Detect',FakeDetect), \
+             patch.object(kernel.fgoDevice,'device',device):
+            turn=kernel.ClassicTurn()
+            with self.assertRaises(kernel.ScriptStop):
+                turn.castMasterSkill(1)
+
+        self.assertEqual(device.perform.call_args_list,[
+            call('Q',(1000,)),
+            call('Q',(1000,)),
+        ])
+        self.assertEqual(turn.countDown[1][1],1)
+
+    def test_master_skill_menu_detection_uses_skill_slot_frames(self):
+        kernel=load_kernel_without_file_logging()
+        detect_class=kernel.Detect.provider['CN']
+        detect_globals=detect_class.isMasterSkillMenuOpen.__globals__
+        cv2=detect_globals['cv2']
+        numpy=detect_globals['numpy']
+        detector=object.__new__(detect_class)
+        detector.im=numpy.zeros((720,1280,3),dtype=numpy.uint8)
+        edge_frames=[True,True,False]
+
+        def fake_canny(image,*args):
+            edges=numpy.zeros(image.shape,dtype=numpy.uint8)
+            if edge_frames.pop(0):
+                edges[:5,:]=edges[-5:,:]=255
+                edges[:,:5]=edges[:,-5:]=255
+            return edges
+
+        with patch.object(cv2,'Canny',side_effect=fake_canny):
+            self.assertTrue(detector.isMasterSkillMenuOpen())
+        edge_frames[:]=[True,False,False]
+        with patch.object(cv2,'Canny',side_effect=fake_canny):
+            self.assertFalse(detector.isMasterSkillMenuOpen())
+
+    def test_unaccepted_configured_skill_is_retried_next_turn(self):
+        kernel=load_kernel_without_file_logging()
+
+        class FakeDetect:
+            cache=None
+            calls=[]
+            def __init__(self,*args):self.calls.append(args)
+            def isSkillNone(self):return True
+            def isTurnBegin(self):return True
+
+        device=Mock()
+        skill_info=[[[0,0,0,7]for _ in range(3)]for _ in range(6)]
+        skill_info[0][0]=[1,1,0,1]
+        with patch.object(kernel,'Detect',FakeDetect), \
+             patch.object(kernel.fgoDevice,'device',device), \
+             patch.object(kernel.ClassicTurn,'skillInfo',skill_info):
+            turn=kernel.ClassicTurn()
+            turn.stage=turn.stageTurn=turn.stageTotal=1
+            turn.friend=[False,False,False]
+            turn.dispatchSkill()
+            self.assertEqual(turn.countDown[0][0][0],1)
+            turn.dispatchSkill()
+
+        self.assertEqual([call.args[0] for call in device.press.call_args_list],['A','A'])
+        self.assertEqual(FakeDetect.calls.count((1.2,)),2)
 
 
 if __name__ == '__main__':

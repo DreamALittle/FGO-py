@@ -228,7 +228,7 @@ class ClassicTurn:
         while(s:=[(self.getSkillInfo(i,j,3),0,(i,j))for i in range(3)if self.servant[i]<6 for j in range(3)if self.countDown[0][i][j]==0 and(t:=self.getSkillInfo(i,j,0))and min(t,self.stageTotal)<<8|self.getSkillInfo(i,j,1)<=self.stage<<8|self.stageTurn]+[(self.masterSkill[i][-1],1,(i,))for i in range(3)if self.countDown[1][i]==0 and self.masterSkill[i][0]and min(self.masterSkill[i][0],self.stageTotal)<<8|self.masterSkill[i][1]<=self.stage<<8|self.stageTurn]):
             _,cast,arg=min(s,key=lambda x:x[0])
             [self.castServantSkill,self.castMasterSkill][cast](*arg)
-            fgoDevice.device.perform('\x08',(700,))
+            fgoDevice.device.perform('\x08',(1000,))
             while not Detect().isTurnBegin():pass
             Detect(.5)
     @logit(logger,logging.INFO)
@@ -256,25 +256,40 @@ class ClassicTurn:
         logger.info(f'Cast servant skill {pos+1}-{skill+1} from team slot {self.orderChange[self.servant[pos]]+1}')
         fgoDevice.device.press(('ASD','FGH','JKL')[pos][skill])
         self.countDown[0][pos][skill]=1
-        if Detect(.7).isSkillNone():
-            logger.warning(f'Skill {pos} {skill} Disabled')
-            self.countDown[0][pos][skill]=999
+        if Detect(1.2).isSkillNone():
+            logger.warning(f'Skill {pos+1}-{skill+1} was not accepted; it will be retried next turn')
+            self.countDown[0][pos][skill]=1
         elif Detect(.7).isSkillCastFailed():
             self.countDown[0][pos][skill]=1
             fgoDevice.device.press('J')
-        elif t:=Detect.cache.getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.getSkillInfo(pos,skill,2)],(300,))
+        elif t:=Detect.cache.getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.getSkillInfo(pos,skill,2)],(1000,))
     def castMasterSkill(self,skill):
+        self.countDown[1][skill]=1
+        logger.info(f'Attempt Master skill {skill+1}')
+        if not Detect(.1).isMasterSkillMenuOpen():
+            for _ in range(2):
+                fgoDevice.device.perform('Q',(1000,))
+                if self.waitForMasterSkillMenu(True):break
+            else:
+                logger.error('Master skill menu did not open; stopping before attack')
+                raise ScriptStop('Master skill menu did not open')
+        for _ in range(2):
+            fgoDevice.device.perform('WER'[skill],(1000,))
+            if self.waitForMasterSkillMenu(False):break
+        else:
+            logger.error(f'Master skill {skill+1} selection was not accepted; stopping before attack')
+            raise ScriptStop(f'Master skill {skill+1} selection was not accepted')
         self.countDown[1][skill]=15
         logger.info(f'Cast Master skill {skill+1}')
-        fgoDevice.device.perform('Q'+'WER'[skill],(300,300))
         if self.masterSkill[skill][2]or(skill==1 and ClassicTurn.masterSkill2EnemyTarget):
+            Detect(1.0)
             if skill==2 and self.masterSkill[2][3]:
-                if self.masterSkill[2][2]-1 not in self.servant or self.masterSkill[2][3]-1 in self.servant:return fgoDevice.device.perform('\xBB',(300,))
+                if self.masterSkill[2][2]-1 not in self.servant or self.masterSkill[2][3]-1 in self.servant:return fgoDevice.device.perform('\xBB',(1000,))
                 p=self.servant.index(self.masterSkill[2][2]-1)
-                fgoDevice.device.perform(('TYUIOP'[p],'TYUIOP'[self.masterSkill[2][3]-max(self.servant)+1],'Z'),(300,300,2600))
+                fgoDevice.device.perform(('TYUIOP'[p],'TYUIOP'[self.masterSkill[2][3]-max(self.servant)+1],'Z'),(1000,1000,3500))
                 self.orderChange[self.masterSkill[2][2]-1],self.orderChange[self.masterSkill[2][3]-1]=self.orderChange[self.masterSkill[2][3]-1],self.orderChange[self.masterSkill[2][2]-1]
                 self.countDown[0][p]=[0,0,0]
-                fgoDevice.device.perform('\x08',(2300,))
+                fgoDevice.device.perform('\x08',(3000,))
                 while not Detect().isTurnBegin():pass
                 self.friend=[Detect(.5).isServantFriend(0),Detect.cache.isServantFriend(1),Detect.cache.isServantFriend(2)]
                 Detect.cache.setupServantDead(self.friend)
@@ -285,9 +300,13 @@ class ClassicTurn:
                 enemyHp=[enemy.getEnemyHp(i)for i in range(6)]
                 if target:=master_skill2_enemy_target_key(skill,ClassicTurn.masterSkill2EnemyTarget,enemyHp):
                     logger.info(f'Master skill 2 targeting preferred enemy {ClassicTurn.masterSkill2EnemyTarget} with key {target}')
-                    fgoDevice.device.perform(target,(300,))
+                    fgoDevice.device.perform(target,(1000,))
                 else:logger.warning('Invalid Master skill 2 enemy target')
-            elif t:=Detect(.5).getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.masterSkill[skill][2]],(300,))
+            elif t:=Detect(1.0).getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.masterSkill[skill][2]],(1000,))
+    def waitForMasterSkillMenu(self,opened):
+        for _ in range(12):
+            if Detect(.1).isMasterSkillMenuOpen()==opened:return True
+        return False
 class Turn:
     def __init__(self):
         self.stage=0
