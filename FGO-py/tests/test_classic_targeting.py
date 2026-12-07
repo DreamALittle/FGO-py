@@ -86,6 +86,7 @@ class ClassicTargetingTests(unittest.TestCase):
              patch.object(kernel.ClassicTurn,'masterSkill',master_skill), \
              patch.object(kernel.ClassicTurn,'masterSkill2EnemyTarget',3):
             turn=kernel.ClassicTurn()
+            turn.countDown[0][2]=[1,1,1]
             turn.castMasterSkill(1)
             turn.castMasterSkill(2)
 
@@ -96,6 +97,7 @@ class ClassicTargetingTests(unittest.TestCase):
             call(('U','I','Z'),(300,300,2600)),
             call('\x08',(2300,)),
         ])
+        self.assertEqual(turn.countDown[0][2],[0,0,0])
 
 
 if __name__ == '__main__':

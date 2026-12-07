@@ -264,6 +264,7 @@ class ClassicTurn:
         elif t:=Detect.cache.getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.getSkillInfo(pos,skill,2)],(300,))
     def castMasterSkill(self,skill):
         self.countDown[1][skill]=15
+        logger.info(f'Cast Master skill {skill+1}')
         fgoDevice.device.perform('Q'+'WER'[skill],(300,300))
         if self.masterSkill[skill][2]or(skill==1 and ClassicTurn.masterSkill2EnemyTarget):
             if skill==2 and self.masterSkill[2][3]:
@@ -271,13 +272,16 @@ class ClassicTurn:
                 p=self.servant.index(self.masterSkill[2][2]-1)
                 fgoDevice.device.perform(('TYUIOP'[p],'TYUIOP'[self.masterSkill[2][3]-max(self.servant)+1],'Z'),(300,300,2600))
                 self.orderChange[self.masterSkill[2][2]-1],self.orderChange[self.masterSkill[2][3]-1]=self.orderChange[self.masterSkill[2][3]-1],self.orderChange[self.masterSkill[2][2]-1]
+                self.countDown[0][p]=[0,0,0]
                 fgoDevice.device.perform('\x08',(2300,))
                 while not Detect().isTurnBegin():pass
                 self.friend=[Detect(.5).isServantFriend(0),Detect.cache.isServantFriend(1),Detect.cache.isServantFriend(2)]
                 Detect.cache.setupServantDead(self.friend)
             elif skill==1 and ClassicTurn.masterSkill2EnemyTarget:
                 # The enemy selector can resolve before screenshot-based target detection completes.
-                if target:=master_skill2_enemy_target_key(skill,ClassicTurn.masterSkill2EnemyTarget):fgoDevice.device.perform(target,(300,))
+                if target:=master_skill2_enemy_target_key(skill,ClassicTurn.masterSkill2EnemyTarget):
+                    logger.info(f'Master skill 2 targeting enemy {ClassicTurn.masterSkill2EnemyTarget} with key {target}')
+                    fgoDevice.device.perform(target,(300,))
                 else:logger.warning('Invalid Master skill 2 enemy target')
             elif t:=Detect(.5).getSkillTargetCount():fgoDevice.device.perform(['3333','2244','3234'][t-1][self.masterSkill[skill][2]],(300,))
 class Turn:
