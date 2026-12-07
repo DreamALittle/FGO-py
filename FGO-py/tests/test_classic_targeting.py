@@ -29,12 +29,16 @@ def load_kernel_without_file_logging():
 class ClassicTargetingTests(unittest.TestCase):
     def test_master_skill_two_target_maps_to_enemy_keys(self):
         self.assertEqual(
-            [master_skill2_target_key(target) for target in range(4)],
-            [None, 'g', 'h', 'i'],
+            [master_skill2_target_key(target) for target in range(8)],
+            [None, 'g', 'h', 'i', 'd', 'e', 'f', None],
         )
 
     def test_master_skill_two_enemy_target_is_routed_independently(self):
         self.assertEqual(master_skill2_enemy_target_key(1,1),'g')
+        self.assertEqual(master_skill2_enemy_target_key(1,3,[100,200,300,0,0,0]),'i')
+        self.assertEqual(master_skill2_enemy_target_key(1,3,[100,200,0,0,0,0]),'h')
+        self.assertEqual(master_skill2_enemy_target_key(1,3,[100,200,0,0,0,300]),'f')
+        self.assertIsNone(master_skill2_enemy_target_key(1,3,[0,0,0,0,0,0]))
         self.assertIsNone(master_skill2_enemy_target_key(0,1))
 
     def test_attack_target_uses_configured_living_enemy(self):
@@ -74,28 +78,40 @@ class ClassicTargetingTests(unittest.TestCase):
             cache=None
             def __init__(self,*args):pass
             def getSkillTargetCount(self):return 0
+            def getEnemyHp(self,pos):return [100,200,300,0,0,0][pos]
+            def isSkillNone(self):return False
+            def isSkillCastFailed(self):return False
             def isTurnBegin(self):return True
             def isServantFriend(self,pos):return False
             def setupServantDead(self,friend):pass
 
         FakeDetect.cache=FakeDetect()
         device=Mock()
+        skill_info=[[[0,0,0,0]for _ in range(3)]for _ in range(6)]
+        skill_info[3]=[[1,1,0,1]for _ in range(3)]
         master_skill=[[0,0,0,1],[1,1,0,1],[1,1,3,4,2]]
         with patch.object(kernel,'Detect',FakeDetect), \
              patch.object(kernel.fgoDevice,'device',device), \
+             patch.object(kernel.ClassicTurn,'skillInfo',skill_info), \
              patch.object(kernel.ClassicTurn,'masterSkill',master_skill), \
              patch.object(kernel.ClassicTurn,'masterSkill2EnemyTarget',3):
             turn=kernel.ClassicTurn()
+            turn.stage=turn.stageTurn=turn.stageTotal=1
+            turn.friend=[False,False,False]
+            turn.countDown[0][2]=[1,1,1]
             turn.castMasterSkill(1)
             turn.castMasterSkill(2)
+            self.assertEqual(turn.countDown[0][2],[0,0,0])
+            turn.dispatchSkill()
 
-        self.assertEqual(device.perform.call_args_list,[
+        self.assertEqual(device.perform.call_args_list[:5],[
             call('QE',(300,300)),
             call('i',(300,)),
             call('QR',(300,300)),
             call(('U','I','Z'),(300,300,2600)),
             call('\x08',(2300,)),
         ])
+        self.assertEqual([call.args[0] for call in device.press.call_args_list],['J','K','L'])
 
 
 if __name__ == '__main__':
