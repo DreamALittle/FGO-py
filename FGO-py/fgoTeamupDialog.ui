@@ -3710,7 +3710,7 @@
   </connection>
   <connection>
    <sender>CBB_TEAM</sender>
-   <signal>textActivated(QString)</signal>
+   <signal>currentTextChanged(QString)</signal>
    <receiver>Teamup</receiver>
    <slot>load(QString)</slot>
   </connection>
